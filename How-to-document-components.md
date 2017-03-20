@@ -1,4 +1,3 @@
-# How to document components
 
 As we are creating more and more components I'm documenting some practices which are necessary regarding the quality of code documentation.
 
