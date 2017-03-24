@@ -43,3 +43,23 @@ to
 ```
 
 which can be then easily used with the sass-loader ([see](https://github.com/webpack-contrib/sass-loader#imports)).
+
+Afterwards you can integrate a component easily with two components (eg WSHeader):
+```
+import React from 'react';
+import { WSHeader } from 'styleguide-web-components/dist/commonjs/index';
+import 'styleguide-web-components/dist/commonjs/ws-header/ws-header.scss';
+
+export default class HomePage extends React.PureComponent { // eslint-disable-line react/prefer-stateless-function
+  render() {
+    return (
+      <div>
+        <WSHeader title="Test title" />
+        <h1>
+          Here we go!
+        </h1>
+       </div>
+    );
+  }
+}
+```
