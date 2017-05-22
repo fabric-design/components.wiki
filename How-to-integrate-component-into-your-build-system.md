@@ -7,7 +7,7 @@ This description should help developers who just want to integrate our component
 If you want to use our components in a React project which is build with webpack the integration is straight forward. 
 
 1.  `npm i -D git+ssh://git@github.com:wholesale-design-system/scss.git#master`
-1. `npm i _D git+ssh://git@github.com:wholesale-design-system/components.git#release`
+1. `npm i -D git+ssh://git@github.com:wholesale-design-system/components.git#release`
 1. For loading the styles directly from your node_modules you can use the following webpack configuration for loading sass files:
 ```javascript
     {
