@@ -31,7 +31,7 @@ If you want to use our components in a React project which is build with webpack
 ```
 
 We use the string-replace-loader to replace the relative import paths in our component scss to a sass-loader compatible import with the ~ . 
-It basically changes 
+It basically changes all relative path imports of scss files from
 ```javascript
 @import "../../node_modules/wholesale-styleguide-scss/variables";
 @import "../../node_modules/wholesale-styleguide-scss/util";
