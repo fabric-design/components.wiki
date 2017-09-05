@@ -4,11 +4,9 @@ This description should help developers who just want to integrate our component
 
 ### React
 
-If you want to use our components in a React project which is build with webpack the integration is straight forward. 
-
-1.  `npm i -D git+ssh://git@github.com:wholesale-design-system/scss.git#master`
-1. `npm i -D git+ssh://git@github.com:wholesale-design-system/components.git#release`
-1. For loading the styles directly from your node_modules you can use the following webpack configuration for loading sass files:
+1. `npm i -D git+ssh://git@github.com:fabric-design/scss.git`
+1. `npm i -D git+ssh://git@github.com:fabric-design/components.git`
+1. To load the scss styles directly from your `node_modules` you can use the following webpack configuration:
 ```javascript
     {
       test: /\.scss$/,
@@ -30,25 +28,22 @@ If you want to use our components in a React project which is build with webpack
     },
 ```
 
-We use the string-replace-loader to replace the relative import paths in our component scss to a sass-loader compatible import with the ~ . 
-It basically changes all relative path imports of scss files from
+We use the string-replace-loader to replace relative import paths to a [sass-loader compatible imports](https://github.com/webpack-contrib/sass-loader#imports) with the `~`. It basically changes all relative scss imports from
 ```javascript
-@import "../../node_modules/wholesale-styleguide-scss/variables";
-@import "../../node_modules/wholesale-styleguide-scss/util";
+@import "../../node_modules/fabric-scss/variables";
+@import "../../node_modules/fabric-scss/util";
 ```
 to 
 ```javascript
-@import "~wholesale-styleguide-scss/variables";
-@import "~wholesale-styleguide-scss/util";
+@import "~fabric-scss/variables";
+@import "~fabric-scss/util";
 ```
 
-which can be then easily used with the sass-loader ([see](https://github.com/webpack-contrib/sass-loader#imports)).
-
-Afterwards you can integrate a component easily with two components (eg WSHeader):
+Afterwards you can use any Fabric component (e.g. WSHeader):
 ```javascript
 import React from 'react';
-import { WSHeader } from 'styleguide-web-components/dist/commonjs/index';
-import 'styleguide-web-components/dist/commonjs/ws-header/ws-header.scss';
+import { WSHeader } from 'fabric-components/dist/commonjs/index';
+import 'fabric-components/dist/commonjs/ws-header/ws-header.scss';
 
 export default class HomePage extends React.PureComponent { // eslint-disable-line react/prefer-stateless-function
   render() {
@@ -73,13 +68,13 @@ jspm install react=npm:preact react-dom=npm:preact-compat
 # If you want to use react
 jspm install npm:react npm:react-dom 
 
-jspm install github:wholesale-design-system/scss
-jspm install github:wholesale-design-system/components
+jspm install github:fabric-design/scss
+jspm install github:fabric-design/components
 ```
 
-Now you're able to import the classes like
+Now you'll be able to import the components:
 ```js
-import {WSDropdown} from 'styleguide-web-components'
+import {WSDropdown} from 'fabric-components'
 
 new WSDropdown()
 ```
