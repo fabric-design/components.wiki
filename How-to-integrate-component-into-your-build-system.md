@@ -30,13 +30,11 @@ This description should help developers who just want to integrate our component
 
 We use the string-replace-loader to replace relative import paths to a [sass-loader compatible imports](https://github.com/webpack-contrib/sass-loader#imports) with the `~`. It basically changes all relative scss imports from
 ```javascript
-@import "../../node_modules/fabric-scss/variables";
-@import "../../node_modules/fabric-scss/util";
+@import "../../node_modules/fabric-scss/utils/variables";
 ```
 to 
 ```javascript
-@import "~fabric-scss/variables";
-@import "~fabric-scss/util";
+@import "~fabric-scss/utils/variables";
 ```
 
 Afterwards you can use any Fabric component (e.g. WSHeader):
